@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taranjeet Kaur — Navigating Retention</title>
+<meta name="description" content="Senior Retention & CRM Marketing Manager. I read the currents of customer behaviour, design the lifecycle systems that keep people coming back, and prove it with control-group testing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{
+  --ink:#0A2230; --deep:#0E3A4A; --teal:#178A8A; --aqua:#2FB8B0;
+  --sand:#F3EFE6; --foam:#FBFAF6; --coral:#E2703A; --slate:#5E6E74;
+  --line:rgba(10,34,48,0.12);
+  --display:'Fraunces',serif; --body:'Inter',sans-serif; --mono:'JetBrains Mono',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--body);background:var(--foam);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+a{color:inherit;text-decoration:none;}
+::selection{background:var(--coral);color:#fff;}
+img{display:block;max-width:100%;}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(251,250,246,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
+.nav-inner{max-width:1120px;margin:0 auto;padding:16px 30px;display:flex;align-items:center;justify-content:space-between;}
+.nav-mark{font-family:var(--display);font-weight:600;font-size:19px;}
+.nav-mark span{color:var(--teal);}
+.nav-links{display:flex;align-items:center;gap:28px;}
+.nav-links a{font-size:14px;font-weight:500;color:var(--slate);transition:color .2s;}
+.nav-links a:hover{color:var(--ink);}
+.nav-cta{background:var(--ink);color:#fff!important;padding:9px 18px;border-radius:100px;}
+.nav-cta:hover{background:var(--teal);}
+
+/* HERO */
+.hero{position:relative;min-height:96vh;display:flex;align-items:center;color:#fff;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(10,34,48,.55),rgba(10,34,48,.75)),url('https://images.unsplash.com/photo-1505142468610-359e7d316be0?q=80&w=2000&auto=format&fit=crop') center/cover;}
+.hero-inner{position:relative;z-index:2;max-width:1120px;margin:0 auto;padding:140px 30px 80px;width:100%;}
+.hero-eyebrow{font-family:var(--mono);font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--aqua);margin-bottom:22px;}
+.hero-title{font-family:var(--display);font-weight:500;font-size:clamp(38px,6vw,76px);line-height:1.05;letter-spacing:-.02em;max-width:14ch;margin-bottom:26px;}
+.hero-title em{font-style:italic;color:var(--aqua);}
+.hero-sub{font-size:clamp(16px,2vw,20px);color:rgba(255,255,255,.86);max-width:580px;margin-bottom:34px;}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 26px;border-radius:100px;font-weight:600;font-size:15px;transition:all .2s;}
+.btn-primary{background:#fff;color:var(--ink);}
+.btn-primary:hover{background:var(--aqua);transform:translateY(-2px);}
+.btn-ghost{border:1px solid rgba(255,255,255,.5);color:#fff;}
+.btn-ghost:hover{border-color:#fff;background:rgba(255,255,255,.08);}
+.scroll-hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:2;color:rgba(255,255,255,.6);font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:8px;}
+.scroll-hint::after{content:'';width:1px;height:34px;background:rgba(255,255,255,.4);animation:pulse 1.8s ease infinite;}
+@keyframes pulse{0%,100%{opacity:.3;transform:scaleY(.6);}50%{opacity:1;transform:scaleY(1);}}
+
+/* TIDE STATS */
+.tide{background:var(--ink);color:#fff;padding:0;}
+.tide-inner{max-width:1120px;margin:0 auto;padding:54px 30px;display:grid;grid-template-columns:repeat(4,1fr);gap:28px;}
+.tide-item{display:flex;flex-direction:column;gap:6px;border-left:2px solid var(--teal);padding-left:18px;}
+.tide-num{font-family:var(--display);font-size:clamp(28px,3.4vw,40px);font-weight:500;}
+.tide-label{font-size:13px;color:rgba(255,255,255,.6);}
+
+/* SECTION SHELL */
+.section{max-width:1120px;margin:0 auto;padding:110px 30px;}
+.eyebrow{font-family:var(--mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin-bottom:14px;}
+.s-title{font-family:var(--display);font-weight:500;font-size:clamp(28px,3.6vw,44px);line-height:1.15;letter-spacing:-.01em;margin-bottom:16px;}
+.s-sub{color:var(--slate);font-size:17px;max-width:620px;}
+.head-center{text-align:center;max-width:680px;margin:0 auto 56px;}
+.head-center .s-sub{margin:0 auto;}
+
+/* METHOD - dive depths */
+.depths{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:48px;}
+.depth{position:relative;border:1px solid var(--line);border-radius:14px;padding:26px 22px;background:var(--foam);overflow:hidden;}
+.depth::before{content:attr(data-depth);position:absolute;top:14px;right:16px;font-family:var(--mono);font-size:11px;color:var(--aqua);letter-spacing:.05em;}
+.depth-mark{font-family:var(--display);font-size:21px;font-weight:500;color:var(--teal);margin-bottom:12px;}
+.depth p{font-size:14px;color:var(--slate);}
+
+/* CHART BLOCKS */
+.chart-section{background:var(--sand);}
+.chart-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:40px;}
+.chart-card{background:var(--foam);border:1px solid var(--line);border-radius:16px;padding:28px;}
+.chart-card.full{grid-column:1/-1;}
+.chart-kicker{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--coral);margin-bottom:6px;}
+.chart-h{font-family:var(--display);font-size:21px;font-weight:500;margin-bottom:4px;}
+.chart-note{font-size:13.5px;color:var(--slate);margin-bottom:20px;}
+.chart-wrap{position:relative;height:280px;}
+.chart-wrap.tall{height:320px;}
+
+/* CASES */
+.case{padding:54px 0;border-top:1px solid var(--line);}
+.case:first-of-type{border-top:none;}
+.case-meta{display:flex;align-items:center;gap:14px;margin-bottom:16px;flex-wrap:wrap;}
+.case-idx{font-family:var(--mono);font-size:13px;color:var(--coral);}
+.case-co{font-family:var(--mono);font-size:13px;color:var(--slate);}
+.case-h{font-family:var(--display);font-size:clamp(23px,2.8vw,30px);font-weight:500;line-height:1.25;margin-bottom:18px;max-width:760px;}
+.case-p{font-size:16.5px;margin-bottom:20px;max-width:740px;}
+.case-p strong{color:var(--teal);}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px;}
+.tag{font-family:var(--mono);font-size:12px;padding:6px 13px;border:1px solid var(--line);border-radius:100px;color:var(--slate);}
+
+/* ABOUT - split with image */
+.about{background:var(--ink);color:#fff;}
+.about-grid{max-width:1120px;margin:0 auto;padding:0;display:grid;grid-template-columns:1fr 1fr;align-items:stretch;}
+.about-photo{background:linear-gradient(0deg,rgba(10,34,48,.25),rgba(10,34,48,.05)),url('https://images.unsplash.com/photo-1544551763-46a013bb70d5?q=80&w=1600&auto=format&fit=crop') center/cover;min-height:520px;}
+.about-body{padding:96px 60px;}
+.about .eyebrow{color:var(--aqua);}
+.about .s-title{color:#fff;}
+.about-body p{color:rgba(255,255,255,.78);font-size:16.5px;margin-bottom:18px;max-width:480px;}
+.passions{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px;}
+.passion{display:flex;align-items:center;gap:8px;font-size:13px;font-family:var(--mono);color:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.2);border-radius:100px;padding:8px 15px;}
+
+/* GALLERY */
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:48px;}
+.gphoto{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/5;}
+.gphoto img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease;}
+.gphoto:hover img{transform:scale(1.06);}
+.gphoto span{position:absolute;left:14px;bottom:12px;color:#fff;font-family:var(--mono);font-size:12px;letter-spacing:.05em;text-shadow:0 1px 6px rgba(0,0,0,.5);}
+
+/* WRITING */
+.writing-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:44px;}
+.wcard{border:1px solid var(--line);border-radius:16px;padding:30px;transition:all .2s;background:var(--foam);}
+.wcard:hover{border-color:var(--teal);transform:translateY(-3px);}
+.wk{font-family:var(--mono);font-size:12px;text-transform:uppercase;color:var(--coral);}
+.wcard h3{font-family:var(--display);font-size:22px;font-weight:500;margin:10px 0;}
+.wcard p{color:var(--slate);font-size:14.5px;margin-bottom:16px;}
+.wlink{font-weight:600;font-size:14px;color:var(--teal);}
+
+/* CONTACT */
+.contact{background:var(--sand);}
+.contact-inner{max-width:640px;margin:0 auto;text-align:center;}
+.contact-title{font-family:var(--display);font-size:clamp(26px,3.6vw,40px);font-weight:500;line-height:1.25;margin-bottom:40px;}
+.clinks{display:flex;flex-direction:column;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;}
+.clink{display:flex;justify-content:space-between;align-items:center;padding:18px 24px;background:var(--foam);transition:background .2s;}
+.clink:hover{background:#fff;}
+.clink-l{font-family:var(--mono);font-size:12px;text-transform:uppercase;color:var(--slate);}
+.clink-v{font-weight:600;font-size:15px;}
+
+.footer{text-align:center;padding:34px;font-size:13px;color:var(--slate);border-top:1px solid var(--line);}
+
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease;}
+.reveal.in{opacity:1;transform:none;}
+
+@media(max-width:860px){
+  .nav-links a:not(.nav-cta){display:none;}
+  .tide-inner{grid-template-columns:repeat(2,1fr);gap:22px;}
+  .depths{grid-template-columns:1fr 1fr;}
+  .chart-grid{grid-template-columns:1fr;}
+  .about-grid{grid-template-columns:1fr;}
+  .about-photo{min-height:300px;}
+  .about-body{padding:64px 30px;}
+  .gallery{grid-template-columns:1fr 1fr;}
+  .writing-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#top" class="nav-mark">Taranjeet<span>.</span></a>
+    <div class="nav-links">
+      <a href="#data">Data</a>
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#writing">Writing</a>
+      <a href="mailto:taranjeetkaur1037@gmail.com" class="nav-cta">Get in touch</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="hero-bg"></div>
+  <div class="hero-inner">
+    <p class="hero-eyebrow">Retention &amp; growth strategy</p>
+    <h1 class="hero-title">Navigating <em>retention</em>, one current at a time.</h1>
+    <p class="hero-sub">I'm Taranjeet — a Senior Retention &amp; CRM Marketing Manager. I read the currents of customer behaviour, design the lifecycle systems that keep people coming back, and prove every lift with a control group. 5.5 years across D2C, healthcare, and gaming.</p>
+    <div class="hero-actions">
+      <a href="#work" class="btn btn-primary">See the work</a>
+      <a href="mailto:taranjeetkaur1037@gmail.com" class="btn btn-ghost">Get in touch</a>
+    </div>
+  </div>
+  <div class="scroll-hint">Scroll</div>
+</header>
+
+<!-- TIDE STATS -->
+<section class="tide">
+  <div class="tide-inner">
+    <div class="tide-item"><span class="tide-num">9.4M</span><span class="tide-label">users on current platform</span></div>
+    <div class="tide-item"><span class="tide-num">₹6.9Cr+</span><span class="tide-label">incremental revenue delivered</span></div>
+    <div class="tide-item"><span class="tide-num">27.7%</span><span class="tide-label">reactivated users returned free</span></div>
+    <div class="tide-item"><span class="tide-num">100%</span><span class="tide-label">programs measured TG/CG</span></div>
+  </div>
+</section>
+
+<!-- METHOD -->
+<section class="section" id="method">
+  <div class="head-center reveal">
+    <p class="eyebrow">How I dive in</p>
+    <h2 class="s-title">Diagnose. Design. Disprove yourself.</h2>
+    <p class="s-sub">Every program on this page follows the same descent — the same one I'd use on your retention problem.</p>
+  </div>
+  <div class="depths">
+    <div class="depth reveal" data-depth="0–10m"><div class="depth-mark">Diagnose</div><p>Before touching a campaign tool, I pull the data. Which cohort, which channel, which day it broke. Most "retention problems" are three problems wearing one wetsuit.</p></div>
+    <div class="depth reveal" data-depth="10–20m"><div class="depth-mark">Hypothesise</div><p>I write 2–3 explanations and rank them by likelihood — before testing. If I can't say what I expect to find, I'm not ready to look.</p></div>
+    <div class="depth reveal" data-depth="20–30m"><div class="depth-mark">Test</div><p>Every program runs against a control group. Not because it's best practice — because it's the only way to know I caused the lift instead of watching it.</p></div>
+    <div class="depth reveal" data-depth="30m+"><div class="depth-mark">Kill or scale</div><p>If the control group matches, I stop the program and say so. If it doesn't, I scale — and watch for the point where it stops working.</p></div>
+  </div>
+</section>
+
+<!-- DATA / CHARTS -->
+<section class="chart-section">
+  <div class="section" id="data">
+    <div class="head-center reveal">
+      <p class="eyebrow">The numbers</p>
+      <h2 class="s-title">What the currents looked like</h2>
+      <p class="s-sub">Real program data, visualised. The same charts I'd build to brief a leadership team.</p>
+    </div>
+    <div class="chart-grid">
+      <div class="chart-card reveal">
+        <p class="chart-kicker">Win-back · KPN Fresh</p>
+        <h3 class="chart-h">Cost per incremental order, over time</h3>
+        <p class="chart-note">From flat discounts to segmented offer architecture — CPIO fell as the strategy got smarter, not cheaper.</p>
+        <div class="chart-wrap"><canvas id="cpioChart"></canvas></div>
+      </div>
+      <div class="chart-card reveal">
+        <p class="chart-kicker">Subscription · KPN Fresh</p>
+        <h3 class="chart-h">Renewal rate by region</h3>
+        <p class="chart-note">Karnataka's low renewal wasn't a messaging gap — it was a supply gap (7% emergency-coupon rate). Diagnosis over discounting.</p>
+        <div class="chart-wrap"><canvas id="regionChart"></canvas></div>
+      </div>
+      <div class="chart-card full reveal">
+        <p class="chart-kicker">Win-back · Post-reactivation cohort</p>
+        <h3 class="chart-h">Recovered users don't just place one order — they stay</h3>
+        <p class="chart-note">Of the July reactivated cohort, 27.7% returned the next month with no incentive, and 19% were still active six months later. That's the line between buying an order and recovering a customer.</p>
+        <div class="chart-wrap tall"><canvas id="cohortChart"></canvas></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section class="section" id="work">
+  <div class="head-center reveal">
+    <p class="eyebrow">Selected work</p>
+    <h2 class="s-title">Three systems, three different problems</h2>
+  </div>
+
+  <article class="case reveal">
+    <div class="case-meta"><span class="case-idx">Case 01</span><span class="case-co">KPN Fresh · D2C grocery, 9.4M users</span></div>
+    <h3 class="case-h">Turning a 21% renewal rate into a measurable win-back system</h3>
+    <p class="case-p"><strong>The problem:</strong> 6.6M lapsed users sat in the database with no structured recovery path. Early attempts were a single discount blasted to everyone — expensive, fatiguing, impossible to attribute.</p>
+    <p class="case-p"><strong>What it proved:</strong> Through iterative offer testing — cash, then AOV segmentation, then a product/cash mix — CPIO fell from ₹53 to ₹21. 74,000+ cumulative incremental orders since Jan 2025. And 27.7% of reactivated users returned the next month with no incentive at all.</p>
+    <div class="tags"><span class="tag">RFM segmentation</span><span class="tag">TG/CG testing</span><span class="tag">Offer architecture</span><span class="tag">CleverTap</span></div>
+  </article>
+
+  <article class="case reveal">
+    <div class="case-meta"><span class="case-idx">Case 02</span><span class="case-co">KPN Fresh · New product launch</span></div>
+    <h3 class="case-h">Building a subscription lifecycle from zero infrastructure</h3>
+    <p class="case-p"><strong>The problem:</strong> A new milk subscription launched with no CRM at all — not one automated message. Subscribers used it twice and silently churned.</p>
+    <p class="case-p"><strong>What I built:</strong> A four-stage lifecycle — acquisition on the 5th transaction (CAC ₹31), daily engagement (CPIO ₹12, +5.2% lift), drop-off recovery (6%→7%), and a four-touch renewal sequence. Today: 77,435 active subscribers, 7.05L monthly redemptions.</p>
+    <div class="tags"><span class="tag">Lifecycle design</span><span class="tag">0→1 build</span><span class="tag">Regional diagnostics</span></div>
+  </article>
+
+  <article class="case reveal">
+    <div class="case-meta"><span class="case-idx">Case 03</span><span class="case-co">RummyCircle · Gaming</span></div>
+    <h3 class="case-h">Segmenting new players before they could churn</h3>
+    <p class="case-p"><strong>The problem:</strong> A ₹2,000 depositor and a ₹50 depositor got the same lifecycle. No early signal for who was worth investing in.</p>
+    <p class="case-p"><strong>What I built:</strong> A Player Grade Model tiering new users by wager-to-deposit and loss-frequency signals, chained through five cashback challenges. Day-21 LTV up 12.5%, active base up 7.8%. Reactivation tests showed ₹1,000+ offers drove 60–64% reactivation at 32.6% higher LTV than control.</p>
+    <div class="tags"><span class="tag">LTV modelling</span><span class="tag">Segmentation</span><span class="tag">Offer testing</span></div>
+  </article>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-grid">
+    <div class="about-photo reveal"></div>
+    <div class="about-body reveal">
+      <p class="eyebrow">About</p>
+      <h2 class="s-title">The short version</h2>
+      <p>I started at RummyCircle learning the full player lifecycle, moved to MediBuddy owning push and lifecycle across healthcare, and now lead retention for a 9.4M-user grocery platform at KPN Fresh — from the CleverTap migration itself to the programs running on top of it.</p>
+      <p>The thread through all three: I don't trust a number until I've watched it survive a control group.</p>
+      <p>Away from the dashboards, I'm usually chasing the next dive site, catching waves, or back on a yoga mat undoing the damage of staring at retention curves all day.</p>
+      <div class="passions">
+        <span class="passion">Scuba diving</span>
+        <span class="passion">Surfing</span>
+        <span class="passion">Travel</span>
+        <span class="passion">Yoga</span>
+        <span class="passion">Mandala art</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="section">
+  <div class="head-center reveal">
+    <p class="eyebrow">Off the clock</p>
+    <h2 class="s-title">Where I find the calm</h2>
+    <p class="s-sub">Swap these for your own photos — the layout's ready for them.</p>
+  </div>
+  <div class="gallery">
+    <div class="gphoto reveal"><img src="https://images.unsplash.com/photo-1682687220945-922198770e60?q=80&w=1200&auto=format&fit=crop" alt="Scuba diving underwater"><span>Underwater</span></div>
+    <div class="gphoto reveal"><img src="https://images.unsplash.com/photo-1502680390469-be75c86b636f?q=80&w=1200&auto=format&fit=crop" alt="Surfing a wave"><span>On the water</span></div>
+    <div class="gphoto reveal"><img src="https://images.unsplash.com/photo-1530549387789-4c1017266635?q=80&w=1200&auto=format&fit=crop" alt="Yoga at sunrise"><span>On the mat</span></div>
+  </div>
+</section>
+
+<!-- WRITING -->
+<section class="section" id="writing">
+  <div class="head-center reveal">
+    <p class="eyebrow">Writing</p>
+    <h2 class="s-title">Notes from the work</h2>
+  </div>
+  <div class="writing-grid">
+    <a class="wcard reveal" href="https://medium.com/@taranjeetkaur4991" target="_blank" rel="noopener">
+      <span class="wk">Medium</span><h3>On GTM strategy</h3>
+      <p>Go-to-market thinking drawn from real campaign work, not theory.</p>
+      <span class="wlink">Read on Medium →</span>
+    </a>
+    <a class="wcard reveal" href="https://medium.com/@taranjeetkaur4991" target="_blank" rel="noopener">
+      <span class="wk">Medium</span><h3>Georgia, slowly</h3>
+      <p>A travel piece on the country that reminded me why I started traveling.</p>
+      <span class="wlink">Read on Medium →</span>
+    </a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact">
+  <div class="section">
+    <div class="contact-inner reveal">
+      <p class="eyebrow">Get in touch</p>
+      <h2 class="contact-title">If you're solving a retention problem, I'd like to hear about it.</h2>
+      <div class="clinks">
+        <a class="clink" href="mailto:taranjeetkaur1037@gmail.com"><span class="clink-l">Email</span><span class="clink-v">taranjeetkaur1037@gmail.com</span></a>
+        <a class="clink" href="https://linkedin.com/in/taranjeetkaur3" target="_blank" rel="noopener"><span class="clink-l">LinkedIn</span><span class="clink-v">linkedin.com/in/taranjeetkaur3</span></a>
+        <a class="clink" href="tel:+918088542851"><span class="clink-l">Phone</span><span class="clink-v">+91 80885 42851</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer"><p>Taranjeet Kaur · Built with the same care I put into a renewal sequence.</p></footer>
+
+<script>
+const ink='#0A2230', teal='#178A8A', aqua='#2FB8B0', coral='#E2703A', slate='#5E6E74', line='rgba(10,34,48,0.10)';
+Chart.defaults.font.family="'Inter',sans-serif";
+Chart.defaults.color=slate;
+
+function ready(){
+  if(typeof Chart==='undefined'){return setTimeout(ready,80);}
+
+  new Chart(document.getElementById('cpioChart'),{
+    type:'line',
+    data:{labels:['Oct w1','Oct w2','Nov','Dec'],
+      datasets:[{label:'CPIO (₹)',data:[53,111,54,21],
+        borderColor:teal,backgroundColor:'rgba(23,138,138,0.12)',borderWidth:3,fill:true,tension:.35,
+        pointBackgroundColor:coral,pointRadius:5,pointHoverRadius:7}]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>'CPIO ₹'+c.parsed.y}}},
+      scales:{y:{beginAtZero:true,grid:{color:line},ticks:{callback:v=>'₹'+v}},x:{grid:{display:false}}}}
+  });
+
+  new Chart(document.getElementById('regionChart'),{
+    type:'bar',
+    data:{labels:['Telangana','Tamil Nadu','Karnataka'],
+      datasets:[{label:'Renewal %',data:[24.3,20.7,18.3],
+        backgroundColor:[aqua,teal,coral],borderRadius:8,barThickness:54}]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.parsed.y+'% renewal'}}},
+      scales:{y:{beginAtZero:true,grid:{color:line},ticks:{callback:v=>v+'%'}},x:{grid:{display:false}}}}
+  });
+
+  new Chart(document.getElementById('cohortChart'),{
+    type:'line',
+    data:{labels:['Reactivated','Month +1','Month +2','Month +3','Month +6'],
+      datasets:[
+        {label:'Recovered cohort (no incentive)',data:[100,27.7,24,22,19],
+          borderColor:teal,backgroundColor:'rgba(23,138,138,0.10)',borderWidth:3,fill:true,tension:.35,
+          pointBackgroundColor:teal,pointRadius:5},
+        {label:'Typical one-time-order decay',data:[100,8,4,2,1],
+          borderColor:slate,borderDash:[5,5],borderWidth:2,fill:false,tension:.35,
+          pointBackgroundColor:slate,pointRadius:3}]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{position:'bottom',labels:{usePointStyle:true,padding:18,font:{size:12}}},
+        tooltip:{callbacks:{label:c=>c.dataset.label+': '+c.parsed.y+'%'}}},
+      scales:{y:{beginAtZero:true,max:100,grid:{color:line},ticks:{callback:v=>v+'%'}},x:{grid:{display:false}}}}
+  });
+}
+ready();
+
+const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
